@@ -1,0 +1,472 @@
+/**
+ * MathQuest Pro 2026 - Responsive Layout System
+ * Arsitektur CSS Spesifik untuk PC, Tablet, dan Mobile (HP)
+ */
+
+/* ==========================================================================
+   1. VARIABLES & BASE RESET
+   ========================================================================== */
+:root {
+    --bg-dark: #090d16;
+    --glass-bg: rgba(255, 255, 255, 0.03);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --glass-highlight: rgba(255, 255, 255, 0.15);
+    --text-main: #f1f5f9;
+    --text-muted: #94a3b8;
+    
+    /* Neon Accents */
+    --accent-primary: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+    --cyan-glow: #06b6d4;
+    --purple-glow: #a855f7;
+    --orange-glow: #f97316;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent; /* Menghapus warna biru saat klik di HP */
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    min-height: 100vh;
+    padding: clamp(1rem, 3vw, 2.5rem); /* Padding dinamis menyesuaikan layar */
+    overflow-x: hidden;
+    position: relative;
+    line-height: 1.5;
+}
+
+/* Background Glow Orbs */
+.glow-orb {
+    position: absolute;
+    width: clamp(250px, 40vw, 500px);
+    height: clamp(250px, 40vw, 500px);
+    border-radius: 50%;
+    filter: blur(100px);
+    z-index: -1;
+    opacity: 0.35;
+    pointer-events: none;
+}
+.orb-1 { background: #4f46e5; top: -100px; left: -100px; }
+.orb-2 { background: #7c3aed; bottom: -100px; right: -100px; }
+
+/* ==========================================================================
+   2. NAVBAR COMPONENT (RESPONSIVE)
+   ========================================================================== */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1400px;
+    margin: 0 auto clamp(1.5rem, 4vw, 3rem) auto;
+    padding: 1rem clamp(1rem, 2vw, 2rem);
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+}
+
+.logo { 
+    font-size: clamp(1.25rem, 2vw, 1.6rem); 
+    font-weight: 800; 
+    letter-spacing: -1px; 
+}
+.gradient-text { 
+    background: var(--accent-primary); 
+    -webkit-background-clip: text; 
+    -webkit-text-fill-color: transparent; 
+}
+
+.user-badge { 
+    display: flex; 
+    align-items: center; 
+    gap: 0.75rem; 
+}
+.avatar { 
+    font-size: clamp(1.2rem, 2vw, 1.5rem); 
+    background: rgba(255,255,255,0.08); 
+    padding: 0.5rem; 
+    border-radius: 50%; 
+}
+.user-info { 
+    display: flex; 
+    flex-direction: column; 
+}
+.user-info span {
+    font-weight: 700;
+    font-size: clamp(0.85rem, 1.5vw, 1rem);
+}
+.user-info small { 
+    color: var(--text-muted); 
+    font-size: clamp(0.7rem, 1.2vw, 0.8rem);
+}
+
+/* ==========================================================================
+   3. BENTO GRID SYSTEM & CARD BASICS
+   ========================================================================== */
+.bento-container {
+    display: grid;
+    max-width: 1400px;
+    margin: 0 auto;
+    gap: 1.5rem;
+    /* Default PC Master Grid Layout (3 Kolom Utama) */
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-flow: row;
+}
+
+/* Base Bento Card Style */
+.bento-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid var(--glass-border);
+    border-radius: 32px;
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+    transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Hover Micro-interactions (Hanya aktif di perangkat penunjuk/PC) */
+@media (hover: hover) {
+    .bento-card:hover {
+        transform: translateY(-8px) scale(1.01);
+        border-color: var(--glass-highlight);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    }
+}
+
+/* ==========================================================================
+   4. TATA LETAK PC / LAPTOP (DESKTOP FIRST CONFIGURATION)
+   ========================================================================== */
+/* Pengaturan Span Grid Khusus Layar Lebar */
+.span-2-x { grid-column: span 2; }
+.span-2-y { grid-row: span 2; }
+
+/* Hero Component Styles */
+.hero-card {
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.12) 0%, rgba(168, 85, 247, 0.04) 100%);
+    justify-content: center;
+}
+.badge {
+    background: rgba(99, 102, 241, 0.15);
+    color: #a5b4fc;
+    padding: 0.4rem 1rem;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    width: fit-content;
+    margin-bottom: 1rem;
+}
+.hero-card h1 { 
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem); 
+    font-weight: 800; 
+    margin-bottom: 1rem; 
+    letter-spacing: -1px; 
+    line-height: 1.2; 
+}
+.hero-card p { 
+    color: var(--text-muted); 
+    margin-bottom: 2rem; 
+    max-width: 85%;
+    font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+}
+/* Pastikan container tombol membungkus semuanya menjadi satu baris */
+.hero-actions {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-top: 1.5rem;
+}
+
+/* Styling Tombol Musik agar Sama Besar dan Keren */
+.btn-audio {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    height: 48px; /* Menyamakan tinggi dengan .btn bawaanmu */
+    padding: 0 1.5rem;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: all 0.3s ease;
+}
+
+/* Efek pas kursor nempel */
+.btn-audio:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.25);
+    transform: translateY(-2px);
+}
+
+/* Efek Menyala (Glow Neon Cyan) pas Musik On */
+.btn-audio.active {
+    background: rgba(34, 211, 238, 0.15);
+    border-color: #22d3ee;
+    color: #22d3ee;
+    box-shadow: 0 0 20px rgba(34, 211, 238, 0.3);
+}
+/* UI Buttons styling */
+.btn {
+    padding: 0.8rem 1.8rem;
+    border-radius: 16px;
+    font-weight: 700;
+    font-size: clamp(0.85rem, 1.2vw, 1rem);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: none;
+}
+.btn-primary { background: var(--accent-primary); color: white; }
+.btn-primary:hover { opacity: 0.9; transform: translateY(-2px); }
+.btn-secondary { background: rgba(255,255,255,0.05); color: var(--text-main); border: 1px solid var(--glass-border); }
+.btn-secondary:hover { background: rgba(255,255,255,0.1); }
+
+/* Stats Card Styles */
+.stats-card { justify-content: center; }
+.stat-box { margin: 1rem 0; }
+.stat-label { color: var(--text-muted); display: block; font-size: 0.9rem; }
+.stat-value { 
+    font-size: clamp(2.5rem, 5vw, 3.8rem); 
+    font-weight: 800; 
+    background: linear-gradient(to right, #fff, #94a3b8); 
+    -webkit-background-clip: text; 
+    -webkit-text-fill-color: transparent; 
+}
+.progress-wrapper { margin-top: auto; }
+.progress-header { display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem; }
+.progress-bar-bg { background: rgba(255,255,255,0.05); height: 10px; border-radius: 50px; overflow: hidden; }
+.progress-bar-fill { background: var(--accent-primary); height: 100%; width: 0%; transition: width 0.6s ease; }
+
+/* Game Modul Card Layout */
+.game-card { cursor: pointer; justify-content: space-between; min-height: 220px; }
+.card-icon { font-size: 2.5rem; margin-bottom: 1.5rem; width: fit-content; padding: 0.5rem; border-radius: 18px; background: rgba(255,255,255,0.02); }
+.game-card h3 { font-size: clamp(1.2rem, 1.8vw, 1.5rem); margin-bottom: 0.5rem; font-weight: 700; }
+.game-card p { color: var(--text-muted); font-size: 0.95rem; }
+.game-status { font-size: 0.8rem; font-weight: 700; margin-top: 1.5rem; display: block; color: var(--text-muted); }
+
+.accent-cyan:hover { border-color: var(--cyan-glow); box-shadow: 0 0 30px rgba(6, 182, 212, 0.15); }
+.accent-purple:hover { border-color: var(--purple-glow); box-shadow: 0 0 30px rgba(168, 85, 247, 0.15); }
+.accent-orange:hover { border-color: var(--orange-glow); box-shadow: 0 0 30px rgba(249, 115, 22, 0.15); }
+
+/* Achievements Card Layout */
+.achievements-card { justify-content: center; }
+.badge-grid { display: flex; gap: 1rem; margin-top: 1rem; flex-wrap: wrap; }
+.badge-item { font-size: 2rem; padding: 0.8rem; background: rgba(255,255,255,0.04); border-radius: 20px; filter: grayscale(1); opacity: 0.25; transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+.badge-item.unlocked { filter: grayscale(0); opacity: 1; background: rgba(255,255,255,0.08); border: 1px solid rgba(255, 215, 0, 0.4); transform: scale(1.05); }
+
+/* ==========================================================================
+   5. BREAKPOINT RESPONSIVE: LAPTOP KECIL & TABLET
+   ========================================================================== */
+@media (max-width: 1100px) {
+    .bento-container {
+        grid-template-columns: repeat(2, 1fr); /* Berubah jadi 2 kolom di tablet */
+    }
+    .span-2-x {
+        grid-column: span 2;
+    }
+}
+
+/* ==========================================================================
+   6. BREAKPOINT RESPONSIVE: HP / SMARTPHONE (MOBILE OVERRIDES)
+   ========================================================================== */
+@media (max-width: 768px) {
+    /* Reset struktur grid PC menjadi susunan vertikal single-column tunggal */
+    .bento-container {
+        grid-template-columns: 1fr;
+        gap: 1.2rem; /* Jarak antar box sedikit dirapatkan agar hemat scroll */
+    }
+
+    /* Force semua elemen span kembali normal agar tidak meluber keluar layar HP */
+    .span-2-x, .span-2-y {
+        grid-column: auto !important;
+        grid-row: auto !important;
+    }
+
+    /* Modifikasi visual kartu bento khusus layar kecil */
+    .bento-card {
+        padding: 1.5rem; /* Mengurangi padding dalam box */
+        border-radius: 24px; /* Sudut lengkungan lebih kompak */
+    }
+
+    /* Penyesuaian Komponen Hero di HP */
+    .hero-card {
+        align-items: flex-start;
+        text-align: left;
+    }
+    .hero-card p {
+        max-width: 100%;
+        margin-bottom: 1.5rem;
+    }
+    .hero-actions {
+        width: 100%;
+        flex-direction: column; /* Tombol bertumpuk vertikal di HP agar mudah di-tap */
+        gap: 0.75rem;
+    }
+    /* Tambahkan selektor .btn-audio di sini agar tombol musik ikut melebar 100% di HP */
+    .hero-actions .btn, 
+    .hero-actions .btn-audio {
+        width: 100%; /* Semua tombol melebar penuh secara seragam */
+        text-align: center;
+        padding: 1rem; /* Area sentuh jari lebih luas */
+        box-sizing: border-box; /* Memastikan padding tidak merusak lebar 100% */
+    }
+
+    /* Penyesuaian Komponen Kuis & Statistik di HP */
+    .stat-value {
+        font-size: 3rem; /* Memperkecil angka skor di mobile */
+    }
+    .game-card {
+        min-height: auto; /* Membiarkan tinggi box mengikuti konten */
+        flex-direction: row; /* Mengubah susunan icon dan teks menjadi horizontal */
+        align-items: center;
+        gap: 1.25rem;
+        text-align: left;
+    }
+    .card-icon {
+        margin-bottom: 0; /* Menghilangkan margin bawah bawaan PC */
+        font-size: 2rem;
+        padding: 0.6rem;
+    }
+    .game-status {
+        margin-top: 0.5rem;
+    }
+    
+    .badge-grid {
+        justify-content: flex-start;
+        gap: 0.75rem;
+    }
+    
+    /* Mengoptimalkan modal kuis agar pas di layar HP */
+    .modal-window {
+        padding: 1.5rem;
+        width: 95%;
+        border-radius: 28px;
+    }
+    .question-display {
+        font-size: clamp(2.5rem, 10vw, 3.5rem); /* Teks soal fleksibel agar tidak terpotong */
+        margin-bottom: 1.5rem;
+    }
+    .options-grid {
+        grid-template-columns: 1fr; /* Pilihan jawaban kuis menjadi 1 kolom vertikal di HP */
+        gap: 0.75rem;
+    }
+    .option-btn {
+        padding: 1.2rem;
+        font-size: 1.25rem;
+        border-radius: 16px;
+    }
+}
+
+/* ==========================================================================
+   7. IMMERSIVE MODAL UI MODIFIERS (GENERAL)
+   ========================================================================== */
+.modal-overlay { 
+    position: fixed; 
+    inset: 0; 
+    background: rgba(5, 8, 16, 0.85); 
+    backdrop-filter: blur(20px); 
+    -webkit-backdrop-filter: blur(20px);
+    display: none; 
+    justify-content: center; 
+    align-items: center; 
+    z-index: 100; 
+    opacity: 0; 
+    transition: opacity 0.3s ease; 
+}
+.modal-overlay.active { display: flex; opacity: 1; }
+.modal-window { 
+    background: rgba(20, 27, 45, 0.7); 
+    border: 1px solid var(--glass-border); 
+    width: 90%; 
+    max-width: 550px; 
+    border-radius: 36px; 
+    padding: 2.5rem; 
+    box-shadow: 0 40px 80px rgba(0,0,0,0.5); 
+    transform: scale(0.9); 
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1); 
+}
+.modal-overlay.active .modal-window { transform: scale(1); }
+.modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; }
+.modal-header span { font-weight: 700; color: var(--text-muted); }
+.close-btn { background: none; border: none; color: white; font-size: 2rem; cursor: pointer; }
+
+.timer-container { background: rgba(255,255,255,0.05); height: 6px; border-radius: 50px; overflow: hidden; margin-bottom: 2rem; }
+.timer-bar { background: #ef4444; height: 100%; width: 100%; transition: width 0.1s linear; }
+
+.question-display { font-size: 4rem; font-weight: 800; text-align: center; margin-bottom: 2.5rem; letter-spacing: -2px; }
+.options-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+.option-btn { background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border); padding: 1.5rem; border-radius: 20px; color: white; font-size: 1.5rem; font-weight: 700; cursor: pointer; transition: all 0.2s ease; }
+
+/* ==========================================================================
+   8. INTERACTIVE TOAST & EDITABLE PLAYER NAME STYLES
+   ========================================================================== */
+
+/* Nama Pemain yang Bisa Diedit */
+#nav-username {
+    border-bottom: 1px dashed transparent;
+    cursor: pointer;
+    padding: 2px 6px;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+}
+#nav-username:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-bottom-color: var(--cyan-glow);
+}
+#nav-username:focus {
+    background: rgba(255, 255, 255, 0.12);
+    border-bottom-color: var(--purple-glow);
+    outline: none;
+    box-shadow: 0 0 10px rgba(168, 85, 247, 0.2);
+}
+
+/* Wadah Notifikasi Melayang */
+#toast-container {
+    position: fixed;
+    top: 2rem;
+    right: 2rem;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    pointer-events: none;
+}
+
+/* Kartu Toast Notifikasi */
+.toast {
+    background: rgba(15, 23, 42, 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    padding: 1rem 1.5rem;
+    border-radius: 16px;
+    color: var(--text-main);
+    font-weight: 700;
+    font-size: 0.95rem;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    transform: translateX(120%);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+.toast.show { transform: translateX(0); }
+.toast.success { border-left: 5px solid #10b981; }
+.toast.error { border-left: 5px solid #ef4444; }
+.toast.info { border-left: 5px solid #3b82f6; }

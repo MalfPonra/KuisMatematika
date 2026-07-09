@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MathQuest Pro 2026 | Petualangan Angka Modern</title>
+    
+    <!-- CSS & Fonts Integration -->
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="toast-container"></div>
+
+    <!-- Background Glow Elements (Tren UI 2026) -->
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+
+    <!-- Header / Top Navigation -->
+    <header class="navbar">
+        <div class="logo">Math<span class="gradient-text">Quest</span></div>
+        <div class="user-badge" id="user-badge">
+            <div class="avatar" id="player-avatar">🦊</div>
+            <div class="user-info">
+    <!-- Atribut contenteditable membuat text ini bisa diketik langsung oleh user -->
+    <span id="nav-username" contenteditable="true" spellcheck="false" title="Klik untuk mengubah nama">Poundra Al Fasya</span>
+    <small id="nav-rank">Kalkulator Cilik</small>
+</div>
+        </div>
+    </header>
+
+    
+    <!-- Main Bento Grid Layout -->
+    <main class="bento-container">
+        <!-- Card 1: Hero Welcome (Besar) -->
+        <section class="bento-card hero-card span-2-x span-2-y">
+            <div class="hero-content">
+                <span class="badge">Edukasi Pendidikam/span>
+                <h1>Taklukkan Dunia Matematika Digital</h1>
+                <p>Selamat datang kembali! Tingkatkan skormu, kumpulkan lencana legendaris, dan jadilah master logika hari ini.</p>
+                <div class="hero-actions">
+                    <button id="btn-quick-play" class="btn btn-primary">Mulai Kilat</button>
+                    <button id="btn-reset" class="btn btn-secondary">Reset Progres</button>
+                    <div class="audio-controls">
+    <button id="btn-toggle-audio" class="btn-audio" title="Nyalakan/Matikan Musik">🎵 Musik: Off</button>
+</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Card 2: Live Stats Tracking -->
+        <section class="bento-card stats-card">
+            <h3>Statistik Kamu</h3>
+            <div class="stat-box">
+                <span class="stat-label">Total Skor</span>
+                <span class="stat-value" id="stat-score">0</span>
+            </div>
+            <div class="progress-wrapper">
+                <div class="progress-header">
+                    <span>Target Level Berikutnya</span>
+                    <span id="progress-percent">0%</span>
+                </div>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" id="xp-bar"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Card 3: Modul Penjumlahan -->
+        <section class="bento-card game-card accent-cyan" data-game="addition">
+            <div class="card-icon">➕</div>
+            <div class="card-body">
+                <h3>Penjumlahan</h3>
+                <p>Gabungkan angka-angka dan raih bintang.</p>
+                <span class="game-status">Siap Main</span>
+            </div>
+        </section>
+
+        <!-- Card 4: Modul Pengurangan -->
+        <section class="bento-card game-card accent-purple" data-game="subtraction">
+            <div class="card-icon">➖</div>
+            <div class="card-body">
+                <h3>Pengurangan</h3>
+                <p>Pecahkan teka-teki selisih angka misterius.</p>
+                <span class="game-status">Siap Main</span>
+            </div>
+        </section>
+
+        <!-- Card 5: Modul Perkalian -->
+        <section class="bento-card game-card accent-orange" data-game="multiplication">
+            <div class="card-icon">✖️</div>
+            <div class="card-body">
+                <h3>Perkalian</h3>
+                <p>Kelipatan cepat untuk para calon juara.</p>
+                <span class="game-status" id="status-mult">Terkunci (Butuh 50 Skor)</span>
+            </div>
+        </section>
+
+        <section class="bento-card game-card accent-purple" data-game="division">
+    <div class="card-icon">➗</div>
+    <div class="card-body">
+        <h3>Pembagian</h3>
+        <p>Pecahkan angka menjadi bagian adil dan merata.</p>
+        <span class="game-status" id="status-div">Terkunci (Butuh 75 Skor)</span>
+    </div>
+</section>
+
+        <!-- Card 6: Pencapaian / Achievements -->
+        <section class="bento-card achievements-card">
+            <h3>Lencana Pencapaian</h3>
+            <div class="badge-grid" id="badge-container">
+                <div class="badge-item locked" id="badge-1" title="Dapatkan skor pertama">🎯</div>
+                <div class="badge-item locked" id="badge-2" title="Mencapai skor 50">🔥</div>
+                <div class="badge-item locked" id="badge-3" title="Mencapai skor 100">👑</div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal Kuis Imersif dengan Glassmorphic Layout -->
+    <div class="modal-overlay" id="quiz-modal">
+        <div class="modal-window">
+            <div class="modal-header">
+                <span id="quiz-title">Tantangan Matematika</span>
+                <button class="close-btn" id="btn-close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="timer-container">
+                    <div class="timer-bar" id="timer-bar"></div>
+                </div>
+                <div class="question-display" id="question-text">0 + 0</div>
+                <div class="options-grid" id="options-container">
+                    <!-- Tombol pilihan dirender secara dinamis oleh JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pemanggilan Skrip Secara Sekuensial (Modular Tanpa Ribet Server CORS) -->
+    <script src="js/core.js"></script>
+    <script src="js/engine.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
